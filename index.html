@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surviving Contact With the Real World — A Reality Filter for Ending Respiratory Infections</title>
+<style>
+  :root{
+    --bg:#f6f5f1; --panel:#ffffff; --ink:#1b1c1e; --muted:#5d6066;
+    --line:#e4e2db; --accent:#0f766e; --accent2:#1d4ed8;
+    --good:#15803d; --good-bg:#e7f4ec; --bad:#c0392b; --bad-bg:#fbeae7;
+    --warn:#b45309; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+    --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.6;-webkit-font-smoothing:antialiased;font-size:17px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* HERO */
+  header.hero{padding:74px 0 46px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;margin-bottom:18px}
+  h1{font-size:clamp(30px,5vw,50px);line-height:1.08;margin:0 0 18px;
+    letter-spacing:-.02em;font-weight:800}
+  .dek{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:760px;margin:0}
+  .byline{margin-top:26px;font-size:15px;color:var(--muted)}
+  .byline strong{color:var(--ink)}
+
+  section{padding:54px 0;border-bottom:1px solid var(--line)}
+  .kicker{font-size:13px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;margin-bottom:12px}
+  h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 20px;
+    letter-spacing:-.015em;font-weight:800;max-width:780px}
+  h3{font-size:20px;margin:0 0 8px;font-weight:700}
+  p{max-width:760px}
+  .lead{font-size:19px}
+  .small{font-size:14.5px;color:var(--muted)}
+  .formula{font-family:var(--mono);background:#fff;border:1px solid var(--line);
+    border-radius:10px;padding:14px 16px;font-size:14.5px;overflow-x:auto;
+    box-shadow:var(--shadow);max-width:760px}
+  .hl{background:linear-gradient(transparent 62%,#ffe9a8 62%);padding:0 1px}
+
+  /* MODEL */
+  .modelgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;margin-top:14px}
+  @media(max-width:860px){.modelgrid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:22px;box-shadow:var(--shadow)}
+  .ctrl{margin:0 0 17px}
+  .ctrl:last-child{margin-bottom:0}
+  .ctrl .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .ctrl label{font-weight:650;font-size:15px}
+  .ctrl .val{font-family:var(--mono);font-size:14px;color:var(--accent);font-weight:700}
+  .ctrl .hint{font-size:12.5px;color:var(--muted);margin:1px 0 7px}
+  input[type=range]{width:100%;accent-color:var(--accent);height:22px;cursor:pointer}
+  .ctrl.behavior label{color:var(--accent2)}
+  .ctrl.behavior .val{color:var(--accent2)}
+  .ctrl.behavior input[type=range]{accent-color:var(--accent2)}
+  .omittedtag{display:inline-block;font-size:10.5px;letter-spacing:.08em;
+    text-transform:uppercase;font-weight:800;color:#fff;background:var(--accent2);
+    border-radius:5px;padding:1px 6px;margin-left:7px;vertical-align:middle}
+  .scgroup{margin-top:18px;padding:15px 14px 13px;border:1px dashed #b9c6e8;
+    border-radius:13px;background:#f6f8fd}
+  .schead{font-size:13px;font-weight:800;color:var(--accent2);letter-spacing:.01em;
+    margin-bottom:12px;line-height:1.35}
+  .sctotal{margin-top:13px;padding-top:11px;border-top:1px solid #dbe3f5;
+    font-size:13.5px;color:var(--muted)}
+  .sctotal b{color:var(--accent2);font-family:var(--mono)}
+
+  /* readout */
+  .readout{text-align:center;padding:8px 0 4px}
+  .reval{font-family:var(--mono);font-size:62px;font-weight:800;line-height:1;
+    letter-spacing:-.02em}
+  .relabel{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+    font-weight:700;margin-bottom:4px}
+  .status{display:inline-block;margin-top:14px;font-weight:800;font-size:15px;
+    padding:7px 16px;border-radius:999px}
+  .status.ok{color:var(--good);background:var(--good-bg)}
+  .status.no{color:var(--bad);background:var(--bad-bg)}
+  .gauge{margin:22px 4px 6px}
+  .gaugebar{position:relative;height:14px;border-radius:8px;
+    background:linear-gradient(90deg,#dff0e4 0%,#dff0e4 var(--thr,33%),#fbe3df var(--thr,33%),#fbe3df 100%);
+    border:1px solid var(--line)}
+  .thr{position:absolute;top:-6px;bottom:-6px;width:2px;background:#9aa0a6;left:var(--thr,33%)}
+  .thrlab{position:absolute;top:16px;left:var(--thr,33%);transform:translateX(-50%);
+    font-size:11px;color:var(--muted);white-space:nowrap}
+  .marker{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;
+    background:var(--ink);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);
+    transform:translate(-50%,-50%);transition:left .5s cubic-bezier(.3,.7,.3,1),background .3s;left:50%}
+  .marker.ok{background:var(--good)} .marker.no{background:var(--bad)}
+  .gaugeends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+  .mathline{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-align:center;
+    margin-top:16px;line-height:1.5;word-break:break-word}
+
+  /* shocks */
+  .shocks{margin-top:24px}
+  .shocks h3{font-size:15px;letter-spacing:.04em;margin-bottom:4px}
+  .shockgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+  @media(max-width:520px){.shockgrid{grid-template-columns:1fr}}
+  button.shock{position:relative;text-align:left;background:#fff;border:1px solid var(--line);
+    border-radius:11px;padding:11px 50px 11px 13px;cursor:pointer;font-family:var(--sans);
+    font-size:13.5px;font-weight:650;color:var(--ink);transition:.15s;line-height:1.3}
+  button.shock:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-1px)}
+  button.shock .em{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:3px;
+    padding-right:0}
+  button.shock .tog{position:absolute;top:50%;right:10px;transform:translateY(-50%);
+    font-size:9.5px;font-weight:800;letter-spacing:.07em;padding:3px 7px;border-radius:999px;
+    background:#ece9e1;color:#a2a5ab;transition:.15s}
+  button.shock.up{border-left:3px solid var(--good)}
+  button.shock.down{border-left:3px solid var(--bad)}
+  button.shock.active{box-shadow:var(--shadow)}
+  button.shock.active.up{border-color:var(--good);background:#eef7f0}
+  button.shock.active.down{border-color:var(--bad);background:#fdf1ef}
+  button.shock.active.up .tog{background:var(--good);color:#fff}
+  button.shock.active.down .tog{background:var(--bad);color:#fff}
+  button.reset{margin-top:11px;background:var(--ink);color:#fff;border:none;border-radius:10px;
+    padding:9px 16px;font-weight:650;cursor:pointer;font-size:13.5px}
+  button.reset:hover{opacity:.88}
+  .scenario{margin-top:16px;background:#fbfaf7;border:1px solid var(--line);border-radius:11px;
+    padding:13px 15px;font-size:14px;min-height:54px}
+  .scenario b{color:var(--ink)}
+  .scenario .schdr{font-weight:800;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:9px}
+  .scenario .scrow{display:flex;gap:9px;align-items:flex-start;margin:7px 0;font-size:13px;line-height:1.4}
+  .scenario .scdot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;margin-top:5px}
+
+  /* fragility map */
+  .maprow{display:grid;grid-template-columns:1.4fr .6fr;gap:24px;margin-top:14px;align-items:start}
+  @media(max-width:860px){.maprow{grid-template-columns:1fr}}
+  .mapwrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:14px;box-shadow:var(--shadow)}
+  svg{display:block;width:100%;height:auto}
+  .dot{cursor:pointer;transition:r .15s}
+  .dot:hover{stroke:var(--ink);stroke-width:2}
+  .annot{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:18px;box-shadow:var(--shadow);position:sticky;top:16px}
+  .annot .tag{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+  .annot h3{margin:8px 0 4px;font-size:18px}
+  .annot .coords{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:10px}
+  .annot p{font-size:14.5px;margin:0}
+  .annot .ms{margin-top:14px;padding-top:12px;border-top:1px dashed #c9d4ee}
+  .annot .ms .mstag{font-size:11.5px;font-weight:800;color:#1d4ed8;
+    text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+  .annot .ms.ok .mstag{color:var(--good)}
+  .annot .ms p{font-size:13.5px;color:var(--muted)}
+  .assume{display:flex;gap:12px;align-items:flex-start;background:#fff7e8;
+    border:1px solid #f0d79a;border-left:4px solid var(--warn);border-radius:12px;
+    padding:14px 16px;margin:18px 0 4px;max-width:860px}
+  .assume .ic{font-size:18px;line-height:1.2}
+  .assume p{margin:0;font-size:14.5px;max-width:none}
+  .assume b{color:var(--warn)}
+  .maplegend{font-size:12.5px;color:var(--muted);margin-top:10px}
+  .maplegend .sw{display:inline-block;width:10px;height:10px;border-radius:50%;
+    margin:0 4px 0 12px;vertical-align:middle}
+
+  /* principles */
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+  @media(max-width:720px){.pgrid{grid-template-columns:1fr}}
+  .principle{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:20px;box-shadow:var(--shadow)}
+  .principle .num{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:700}
+  .principle h3{margin:6px 0 8px;font-size:18.5px}
+  .principle p{font-size:14.5px;margin:0;color:var(--muted)}
+  .principle p strong{color:var(--ink)}
+
+  ul.tight{max-width:760px;padding-left:20px}
+  ul.tight li{margin:7px 0}
+
+  footer{padding:46px 0 70px}
+  .ftcard{background:var(--ink);color:#f2f2f0;border-radius:18px;padding:30px 28px}
+  .ftcard h3{color:#fff;font-size:22px;margin:0 0 8px}
+  .ftcard p{color:#c7c8c6;max-width:680px}
+  .ftcard a{color:#7fb6ff}
+  .disc{font-size:12.5px;color:var(--muted);margin-top:26px;max-width:760px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">A reality filter · response to Intercept ($500M, June 2026)</div>
+    <h1>Surviving contact with the real world</h1>
+    <p class="dek">Ending respiratory infections is as much a behavioral and political challenge as a technical one. The science can be flawless and still fail on arrival if the behaviors around it — in populations, governments, clinics, and schools — aren't designed in from the start. Here is an interactive way to see why, and a way to think about building interventions that are anti-fragile rather than shattering the first time someone gets scared of them.</p>
+    <div class="byline"><strong>Mike Cottone</strong> · A working note on how I'd approach the problem · June 2026</div>
+  </div>
+</header>
+
+<!-- SECTION 1 -->
+<section>
+  <div class="wrap">
+    <div class="kicker">The buried assumption</div>
+    <h2>Intercept's case for elimination rests on two numbers that aren't about science at all</h2>
+    <p class="lead">The plan is genuinely good, and the goal is worth a career. Intercept proposes two technologies working together: broad-spectrum preventatives (a shot, spray, or pill) and air cleaning technologies (filtration, far-UVC light). Their own footnote shows the math that gets a virus to elimination:</p>
+    <div class="formula">R<sub>e</sub> = R<sub>0</sub> × (1 − 0.75 efficacy × <b>0.62 uptake</b>) × (1 − 0.75 efficacy × <b>0.50 uptake</b>) = R<sub>0</sub> × 0.334</div>
+    <p style="margin-top:20px">Two of those four inputs — <span class="hl">62% of people taking the preventative, 50% of indoor space adopting air cleaning</span> — are not laboratory quantities. They are forecasts about trust, politics, culture, and habit. Everyone serious about this knows behavior matters — the real question is whether it's engineered in as a core design input from day one, or treated as a number you hope holds up at the end. Uptake is the load-bearing wall, so the behaviors that drive it deserve the same design attention as the molecules and the wavelengths.</p>
+    <p>And notice the knife's edge: at baseline, a virus with R<sub>0</sub> = 3 lands at R<sub>e</sub> ≈ 1.00 — exactly the elimination threshold. For the more contagious common viruses, <strong>any erosion of public trust pushes the whole project back above 1, and sustained transmission returns.</strong> Move the sliders below and watch how little it takes.</p>
+  </div>
+</section>
+
+<!-- SECTION 2: MODEL -->
+<section>
+  <div class="wrap">
+    <div class="kicker">Interactive · the elimination machine</div>
+    <h2>The same model, exposed to the real world</h2>
+    <p>This uses Intercept's own formula and makes one behavioral dimension explicit — <strong style="color:var(--accent2)">source control</strong>, the "offense" of keeping circulating virus down. Crucially, that's not one thing: it's three separate pillars — <strong style="color:var(--accent2)">stay-home-when-sick</strong> penetration, <strong style="color:var(--accent2)">paid sick leave</strong> adoption, and <strong style="color:var(--accent2)">mask-when-symptomatic</strong> behavior — each with its own efficacy, its own adoption curve, and its own politics. Tune any input, then hit a real-world event and watch R<sub>e</sub> move. Below 1 = the virus dies out. At or above 1 = it keeps spreading.</p>
+
+    <div class="modelgrid">
+      <!-- controls -->
+      <div class="card">
+        <div class="ctrl">
+          <div class="top"><label>Virus contagiousness — R<sub>0</sub></label><span class="val" id="v_r0">2.5</span></div>
+          <div class="hint">Most seasonal respiratory viruses sit between 1 and 3.</div>
+          <input type="range" id="r0" min="1" max="5" step="0.1" value="2.5">
+        </div>
+        <div class="ctrl">
+          <div class="top"><label>BSP efficacy</label><span class="val" id="v_be">75%</span></div>
+          <div class="hint">How well the preventative works <em>when taken</em>.</div>
+          <input type="range" id="be" min="0" max="0.95" step="0.01" value="0.75">
+        </div>
+        <div class="ctrl">
+          <div class="top"><label>BSP uptake</label><span class="val" id="v_bu">62%</span></div>
+          <div class="hint">Share of people who actually take it. A trust &amp; behavior number.</div>
+          <input type="range" id="bu" min="0" max="1" step="0.01" value="0.62">
+        </div>
+        <div class="ctrl">
+          <div class="top"><label>ACT efficacy</label><span class="val" id="v_ae">75%</span></div>
+          <div class="hint">How well air cleaning removes infectious aerosols in a room.</div>
+          <input type="range" id="ae" min="0" max="0.95" step="0.01" value="0.75">
+        </div>
+        <div class="ctrl">
+          <div class="top"><label>ACT uptake</label><span class="val" id="v_au">50%</span></div>
+          <div class="hint">Share of transmission-relevant indoor space that adopts it.</div>
+          <input type="range" id="au" min="0" max="1" step="0.01" value="0.50">
+        </div>
+        <div class="scgroup">
+          <div class="schead">Source control — the behavioral “offense,” made explicit <span class="omittedtag">by pillar</span></div>
+          <div class="ctrl behavior">
+            <div class="top"><label>“Stay home when sick” — attitudinal penetration</label><span class="val" id="v_sh">0%</span></div>
+            <div class="hint">Share of symptomatic people who actually stay home. Up to a ~30% transmission cut at full penetration.</div>
+            <input type="range" id="sh" min="0" max="1" step="0.01" value="0">
+          </div>
+          <div class="ctrl behavior">
+            <div class="top"><label>Paid sick leave — adoption</label><span class="val" id="v_pl">0%</span></div>
+            <div class="hint">Share of workers with real paid leave — removes the economic pressure to show up sick (presenteeism). Up to ~18%.</div>
+            <input type="range" id="pl" min="0" max="1" step="0.01" value="0">
+          </div>
+          <div class="ctrl behavior">
+            <div class="top"><label>“Mask when symptomatic” — behavioral adoption</label><span class="val" id="v_mk">0%</span></div>
+            <div class="hint">Share of symptomatic people who mask in shared spaces, cutting emission at the source. Up to ~20%.</div>
+            <input type="range" id="mk" min="0" max="1" step="0.01" value="0">
+          </div>
+          <div class="sctotal">Combined source-control reduction: <b id="sctot">0%</b></div>
+        </div>
+      </div>
+
+      <!-- readout -->
+      <div class="card">
+        <div class="readout">
+          <div class="relabel">Effective reproduction number</div>
+          <div class="reval" id="reval">0.84</div>
+          <div id="statusbox"><span class="status ok" id="status">Elimination within reach</span></div>
+        </div>
+        <div class="gauge">
+          <div class="gaugebar" id="gbar">
+            <div class="thr"></div><div class="thrlab">R<sub>e</sub>=1 (threshold)</div>
+            <div class="marker ok" id="marker"></div>
+          </div>
+          <div class="gaugeends"><span>0</span><span id="gmax">3.0</span></div>
+        </div>
+        <div class="mathline" id="mathline"></div>
+
+        <div class="shocks">
+          <h3>Apply a real-world event</h3>
+          <p class="small" style="margin:2px 0 0">The science doesn't change — public behavior does. Toggle <b>as many events as you like</b>; their effects stack. Events that fight over the same slider switch each other off — so "Full portfolio, hardened" turns the individual levers off while holding them at its built-in levels.</p>
+          <div class="shockgrid" id="shockgrid"></div>
+          <button class="reset" id="reset">↺ Reset to Intercept baseline</button>
+          <div class="scenario" id="scenario"><b>Baseline.</b> Intercept's published assumptions, with source control switched off — the world as the essay models it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: FRAGILITY MAP -->
+<section>
+  <div class="wrap">
+    <div class="kicker">The fragility map</div>
+    <h2>Every intervention has a social attack surface. Most of the leading ones are brittle.</h2>
+    <p>Plot each tool by how ready it is technically (→) against how durable it is socially and politically (↑). The uncomfortable pattern: the most technically advanced options cluster in the <b>bottom-right — ready, but fragile</b>. Click any point.</p>
+
+    <div class="assume">
+      <div class="ic">⚠️</div>
+      <p><b>These coordinates are my assumptions, not measurements.</b> That's the point. Where each intervention <em>actually</em> sits — its real technical readiness and its real social-political durability — is an empirical question, and a fundable one. Intercept should run the studies and surveys to locate each point, then (1) pursue interventions as they reach favorable coordinates and (2) fund work to <em>move</em> the unfavorable ones. <b>Click any intervention</b> to reveal its market-shaping play and the dashed arrow showing where funded work could push it.</p>
+    </div>
+
+    <div class="maprow">
+      <div class="mapwrap">
+        <svg viewBox="0 0 600 460" id="map" role="img" aria-label="Fragility map">
+          <!-- quadrant fills -->
+          <rect x="60" y="40" width="270" height="180" fill="#f3f6f4"/>
+          <rect x="330" y="40" width="230" height="180" fill="#e7f4ec"/>
+          <rect x="60" y="220" width="270" height="180" fill="#faf6f0"/>
+          <rect x="330" y="220" width="230" height="180" fill="#fbeae7"/>
+          <!-- axes -->
+          <line x1="60" y1="40" x2="60" y2="400" stroke="#cfcdc6" stroke-width="1.5"/>
+          <line x1="60" y1="400" x2="560" y2="400" stroke="#cfcdc6" stroke-width="1.5"/>
+          <line x1="330" y1="40" x2="330" y2="400" stroke="#cfcdc6" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="60" y1="220" x2="560" y2="220" stroke="#cfcdc6" stroke-width="1" stroke-dasharray="4 4"/>
+          <!-- quadrant labels -->
+          <text x="345" y="58" fill="#15803d" font-size="12" font-weight="700">READY &amp; DURABLE — lead here</text>
+          <text x="72" y="58" fill="#5d6066" font-size="12" font-weight="700">IMMATURE BUT DURABLE — invest</text>
+          <text x="345" y="392" fill="#c0392b" font-size="12" font-weight="700">READY BUT FRAGILE — harden or hedge</text>
+          <text x="72" y="392" fill="#5d6066" font-size="12" font-weight="700">IMMATURE &amp; FRAGILE — watch</text>
+          <!-- axis titles -->
+          <text x="310" y="438" text-anchor="middle" fill="#1b1c1e" font-size="13" font-weight="700">Technical readiness →</text>
+          <text x="28" y="220" text-anchor="middle" fill="#1b1c1e" font-size="13" font-weight="700" transform="rotate(-90 28 220)">Social / political durability →</text>
+          <g id="arrows"></g>
+          <g id="dots"></g>
+        </svg>
+        <div class="maplegend">
+          <span class="sw" style="background:#15803d"></span>durable
+          <span class="sw" style="background:#b45309"></span>contested
+          <span class="sw" style="background:#c0392b"></span>fragile
+          &nbsp;·&nbsp; <span style="border-top:2px dashed #1d4ed8;padding-top:2px">- - →</span> <b>click an intervention</b> to reveal its market-shaping arrow
+        </div>
+      </div>
+      <div class="annot" id="annot">
+        <div class="tag" style="color:var(--accent)">Select a point</div>
+        <h3>Measure it, then move it</h3>
+        <p>The far-UVC example makes the pattern concrete: invisible, growing safety record, asks nothing of the individual — yet one "they're scanning your body" narrative away from a boycott, with <em>no constituency</em> to defend it. Safety isn't durability. But the real move is treating this whole map as a <strong>measurement-and-movement program</strong>: survey where each tool truly sits, pursue the ones already in the green, and run market-shaping — the disease-state awareness campaigns pharma uses to prime a market <em>before</em> launch — to drag the fragile ones upward. <strong>Click each tool</strong> to see its attack surface and, where relevant, its market-shaping play with a dashed arrow showing where funded work could move it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: LENS -->
+<section>
+  <div class="wrap">
+    <div class="kicker">How I think about problems like this</div>
+    <h2>Build for the population you'll actually face, not the one you wish you had</h2>
+    <p>If a solution only works with a perfect population, it isn't a solution — it's a hypothesis about a society that doesn't exist. Four principles I'd run an effort like this on:</p>
+
+    <div class="pgrid">
+      <div class="principle">
+        <div class="num">01</div>
+        <h3>Treat the social attack surface as a design constraint</h3>
+        <p>Map the failure narrative <strong>before</strong> you build, the way a security team threat-models. "What's the tweet that kills this?" is a product-design question, not a comms afterthought. Convenience and invisibility are features that shrink the attack surface — a needle-free nasal spray clears a lower trust bar than a shot.</p>
+      </div>
+      <div class="principle">
+        <div class="num">02</div>
+        <h3>Meet actors where they're receptive — and move the frontier on purpose</h3>
+        <p>Spend where people, employers, and governments are ready <strong>now</strong> (air filtration framed as comfort and energy; sick-leave economics employers already understand). Treat the rest as a separate, fundable program — <strong>market-shaping</strong>: the disease-state awareness campaigns pharma runs to prime a market <em>before</em> a therapy launches, so receptiveness is built rather than assumed.</p>
+      </div>
+      <div class="principle">
+        <div class="num">03</div>
+        <h3>Diversify offense and defense for anti-fragility</h3>
+        <p>A single silver bullet is a single point of failure. A portfolio — preventatives <em>plus</em> air cleaning <em>plus</em> source-control norms — means that when one lever gets attacked, the others backstop it. The model above shows why: modest source control buys back the elimination margin a trust shock takes away.</p>
+      </div>
+      <div class="principle">
+        <div class="num">04</div>
+        <h3>Treat behavior as a vital input, not an afterthought</h3>
+        <p>Real elimination will demand <em>different behaviors</em> — in populations, governments, healthcare settings, and schools: staying home when sick, paid leave that makes it possible, masking when symptomatic, clean-air expectations. Few of these are culturally settled in much of the West today, and the stay-home-when-sick norm in particular has to be built, not assumed. Design for those behaviors deliberately and the whole solution becomes anti-fragile; leave them to chance and a great molecule can still fail in the field.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 6px">If I were allocating the next dollar</h3>
+    <ul class="tight">
+      <li><b>Fund the map before betting on it.</b> Commission the studies and surveys that locate each intervention's real technical readiness and social-political durability — so the portfolio is steered by measurement, not by my guesses or anyone's intuition.</li>
+      <li><b>Lead with the durable, boring wins.</b> In-duct air filtration and clean-air standards have few enemies and ride existing building codes — bank momentum and evidence there first.</li>
+      <li><b>Fund a receptiveness program as a peer to the science.</b> Pre-empt the failure narratives, build the installer/standards ecosystem, and earn trust before the product ships — not after it's already politically coded.</li>
+      <li><b>Engineer for the lowest trust bar.</b> Prioritize preventative modalities (needle-free, remedy-framed, minimal side effects) that survive a low-trust environment, not just the most scientifically elegant ones.</li>
+      <li><b>Put source control on the balance sheet.</b> Sick-leave policy, stay-home norms, and masking-when-symptomatic aren't afterthoughts — they're behaviors to be built deliberately, and they're the hedge that makes the whole portfolio anti-fragile.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ftcard">
+      <h3>Why this note exists</h3>
+      <p>I want to spend the next chapter of my career on big, hard, worth-it problems like this one — at the seam where technology meets the messy reality of how people actually adopt it. This is a sample of how I frame that seam. If it's useful to you in AI, policy, or philanthropy, I'd love to talk.</p>
+      <p style="margin-top:14px">— Mike Cottone · <a href="mailto:mcottone13@gmail.com">mcottone13@gmail.com</a></p>
+    </div>
+    <p class="disc">Model is illustrative and deliberately simplified. It uses Intercept's own published parameters (footnote 19/35 of "Ending respiratory infections," Ransohoff, Petty &amp; Sok, June 2026): R<sub>e</sub> = R<sub>0</sub> × (1 − BSP efficacy × BSP uptake) × (1 − ACT efficacy × ACT uptake), extended with three independent source-control pillars combined multiplicatively — stay-home-when-sick (≤30% reduction at full penetration), paid sick leave (≤18%), and mask-when-symptomatic (≤20%). Treating the pillars as fully independent slightly overstates their combined effect, since paid leave works partly through staying home; the assumed efficacy ceilings are plausible placeholders, not estimates. The fragility-map coordinates and the shock magnitudes are explicitly assumptions for building intuition — not measurements or forecasts of any specific virus.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---- state ----
+  // source-control pillar efficacies = transmission reduction at 100% adoption
+  var SC_EFF = {sh:0.30, pl:0.18, mk:0.20};
+  var BASE = {r0:2.5, be:0.75, bu:0.62, ae:0.75, au:0.50, sh:0, pl:0, mk:0};
+  var ids = ["r0","be","bu","ae","au","sh","pl","mk"];
+  var S = Object.assign({}, BASE);
+
+  var el = {};
+  ids.forEach(function(k){ el[k]=document.getElementById(k); });
+  var v = {r0:document.getElementById("v_r0"),be:document.getElementById("v_be"),
+    bu:document.getElementById("v_bu"),ae:document.getElementById("v_ae"),
+    au:document.getElementById("v_au"),sh:document.getElementById("v_sh"),
+    pl:document.getElementById("v_pl"),mk:document.getElementById("v_mk")};
+  var sctot=document.getElementById("sctot");
+  var reval=document.getElementById("reval"), status=document.getElementById("status"),
+      marker=document.getElementById("marker"), gbar=document.getElementById("gbar"),
+      gmax=document.getElementById("gmax"), mathline=document.getElementById("mathline"),
+      scenario=document.getElementById("scenario");
+
+  function pct(x){return Math.round(x*100)+"%";}
+
+  function compute(){
+    var bsp = 1 - S.be*S.bu;
+    var act = 1 - S.ae*S.au;
+    // three independent source-control channels, combined multiplicatively
+    var beh = (1 - SC_EFF.sh*S.sh) * (1 - SC_EFF.pl*S.pl) * (1 - SC_EFF.mk*S.mk);
+    var re = S.r0 * bsp * act * beh;
+    return {re:re, bsp:bsp, act:act, beh:beh};
+  }
+
+  function render(){
+    v.r0.textContent = S.r0.toFixed(1);
+    v.be.textContent = pct(S.be);
+    v.bu.textContent = pct(S.bu);
+    v.ae.textContent = pct(S.ae);
+    v.au.textContent = pct(S.au);
+    v.sh.textContent = pct(S.sh);
+    v.pl.textContent = pct(S.pl);
+    v.mk.textContent = pct(S.mk);
+
+    var c = compute();
+    sctot.textContent = pct(1 - c.beh);
+    var re = c.re;
+    reval.textContent = re.toFixed(2);
+    var ok = re < 1;
+    reval.style.color = ok ? "var(--good)" : "var(--bad)";
+
+    status.className = "status " + (ok?"ok":"no");
+    status.textContent = ok ? "Elimination within reach" : "Sustained transmission";
+
+    // gauge scaled 0..max (max = max(3, r0))
+    var max = Math.max(3, S.r0);
+    gmax.textContent = max.toFixed(1);
+    var thrPct = (1/max)*100;
+    gbar.style.setProperty("--thr", thrPct.toFixed(1)+"%");
+    var pos = Math.min(100,(re/max)*100);
+    marker.style.left = pos.toFixed(1)+"%";
+    marker.className = "marker " + (ok?"ok":"no");
+
+    mathline.innerHTML = S.r0.toFixed(1)+" &times; "+c.bsp.toFixed(3)+
+      " <span style='color:#9aa0a6'>(BSP)</span> &times; "+c.act.toFixed(3)+
+      " <span style='color:#9aa0a6'>(ACT)</span> &times; "+c.beh.toFixed(3)+
+      " <span style='color:#1d4ed8'>(behavior)</span> = "+re.toFixed(2);
+  }
+
+  ids.forEach(function(k){
+    el[k].addEventListener("input", function(){
+      S[k] = parseFloat(this.value);
+      onManualEdit(k);
+      render();
+    });
+  });
+
+  function syncSliders(){ ids.forEach(function(k){ el[k].value = S[k]; }); }
+
+  // tween to target
+  var anim=null;
+  function animateTo(target, done){
+    if(anim) cancelAnimationFrame(anim);
+    var start = Object.assign({}, S);
+    var t0 = performance.now(), dur=650;
+    function step(now){
+      var p = Math.min(1,(now-t0)/dur);
+      var e = p<.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2;
+      ids.forEach(function(k){
+        if(target[k]!==undefined) S[k] = start[k]+(target[k]-start[k])*e;
+      });
+      syncSliders(); render();
+      if(p<1) anim=requestAnimationFrame(step);
+      else if(done) done();
+    }
+    anim=requestAnimationFrame(step);
+  }
+
+  // ---- shocks ----
+  var shocks = [
+    {label:"Far-UVC surveillance panic", em:"“The lights map your body” goes viral → ACT uptake collapses", dir:"down",
+      set:{au:0.12}, say:"<b>Far-UVC surveillance panic.</b> An influencer claims the lights are tracking people. Businesses get boycotted and rip them out. The technology is unchanged and still safe — but ACT uptake craters, and elimination slips away. <i>Invisible and safe ≠ durable.</i>"},
+    {label:"Anti-vaccine influencer wave", em:"Preventative gets coded as “the new mandate” → BSP uptake drops", dir:"down",
+      set:{bu:0.30}, say:"<b>Anti-vaccine influencer wave.</b> The preventative gets politically coded before launch. Hesitancy plus mandate-backlash drags uptake to ~30% — well under the 62% the model assumes."},
+    {label:"Rare side-effect goes viral", em:"One amplified adverse event → trust &amp; uptake fall", dir:"down",
+      set:{bu:0.28, be:0.70}, say:"<b>Rare side-effect goes viral.</b> A statistically rare event is amplified into a panic. Perceived efficacy and willingness both fall. The safety bar for dosing healthy people is brutal, and perception moves faster than data."},
+    {label:"State bans clean-air mandates", em:"“Government overreach” framing → ACT adoption stalls", dir:"down",
+      set:{au:0.22}, say:"<b>Mandate backlash.</b> Clean-air requirements get framed as overreach and rolled back in several states. Without policy pull, voluntary ACT adoption stalls around 22%."},
+    {label:"Paid sick leave passes", em:"Pillar 2: removes pressure to show up sick", dir:"up",
+      set:{pl:0.70}, say:"<b>Paid sick leave passes.</b> ~70% of workers gain real leave, so they can finally afford to stay home. This is one pillar of the behavioral ‘offense’ — and it shifts source control on its own."},
+    {label:"Stay-home-when-sick norm", em:"Pillar 1: a stay-home norm is actively built", dir:"up",
+      set:{sh:0.60}, say:"<b>Stay-home-when-sick norm.</b> Sustained work — workplace and school policy, paid leave, public messaging — makes showing up sick socially unacceptable, so most symptomatic people stay home. High-efficacy, but the norm has to be constructed, not assumed."},
+    {label:"Mask-when-symptomatic norm", em:"Pillar 3: source masking, not population masking", dir:"up",
+      set:{mk:0.65}, say:"<b>Mask-when-symptomatic norm.</b> Only people with symptoms mask, cutting emission at the source — far lower social friction than universal masking, and routine in parts of Asia."},
+    {label:"Needle-free nasal BSP", em:"Lower trust bar → uptake rises", dir:"up",
+      set:{bu:0.78}, say:"<b>Convenience win.</b> A needle-free, remedy-framed preventative clears a far lower trust bar than a shot. Product design <i>is</i> demand engineering — uptake climbs without changing the underlying biology."},
+    {label:"Full portfolio, hardened", em:"Realistic tech + all three source-control pillars", dir:"up",
+      set:{bu:0.66, au:0.55, sh:0.45, pl:0.55, mk:0.40}, say:"<b>Hardened portfolio.</b> No single lever is heroic — decent uptake, decent air cleaning, and all three source-control pillars at moderate levels. Diversification is what makes the system anti-fragile: attack any one lever and the others hold the line."}
+  ];
+
+  var BASELINE_TXT = "<b>Baseline.</b> Intercept's published assumptions, with source control switched off — the world as the essay models it. No real-world event applied.";
+  var grid=document.getElementById("shockgrid");
+  var activeSet=[], shockBtns=[];   // indices of events currently ON, in toggle order
+
+  function keysOf(idx){ return Object.keys(shocks[idx].set); }
+  // two events conflict if they both control the same slider
+  function conflict(a,b){
+    var kb=keysOf(b);
+    return keysOf(a).some(function(k){ return kb.indexOf(k)!==-1; });
+  }
+  function setBtnUI(){
+    shockBtns.forEach(function(btn,j){
+      var on = activeSet.indexOf(j)!==-1;
+      btn.classList.toggle("active",on);
+      btn.querySelector(".tog").textContent = on ? "ON" : "OFF";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  // build the combined slider state: keep current values, revert any freed keys to
+  // baseline, then layer every active event's targets on top
+  function applyCombined(resetKeys){
+    var st = Object.assign({}, S);
+    (resetKeys||[]).forEach(function(k){ st[k]=BASE[k]; });
+    activeSet.forEach(function(idx){ Object.assign(st, shocks[idx].set); });
+    animateTo(st, renderScenario);
+  }
+  function renderScenario(){
+    if(activeSet.length===0){
+      var diverged = ids.some(function(k){ return Math.abs(S[k]-BASE[k])>0.005; });
+      scenario.innerHTML = diverged
+        ? "<b>Custom.</b> You’ve hand-tuned the inputs — no preset event is active."
+        : BASELINE_TXT;
+      return;
+    }
+    if(activeSet.length===1){ scenario.innerHTML = shocks[activeSet[0]].say; return; }
+    var html = "<div class='schdr'>"+activeSet.length+" events stacked &middot; effects combine</div>";
+    activeSet.forEach(function(idx){
+      var s=shocks[idx], c = s.dir==='up' ? 'var(--good)' : 'var(--bad)';
+      html += "<div class='scrow'><span class='scdot' style='background:"+c+"'></span>"+
+        "<span><b>"+s.label+"</b> — "+s.em+"</span></div>";
+    });
+    scenario.innerHTML = html;
+  }
+  function toggle(idx){
+    var pos = activeSet.indexOf(idx), resetKeys=[];
+    if(pos!==-1){                       // turning this event OFF
+      resetKeys = keysOf(idx);
+      activeSet.splice(pos,1);
+    } else {                            // turning it ON — drop any conflicting events
+      var keep=[];
+      activeSet.forEach(function(j){
+        if(conflict(idx,j)) resetKeys = resetKeys.concat(keysOf(j));
+        else keep.push(j);
+      });
+      activeSet = keep;
+      activeSet.push(idx);
+    }
+    setBtnUI();
+    applyCombined(resetKeys);
+    renderScenario();
+  }
+  function deactivate(){               // Reset button → full baseline
+    activeSet=[]; setBtnUI();
+    animateTo(Object.assign({}, BASE));
+    scenario.innerHTML = BASELINE_TXT;
+  }
+  // hand-tuning a slider switches off only the event(s) that controlled that slider
+  function onManualEdit(k){
+    var before=activeSet.length;
+    activeSet = activeSet.filter(function(idx){ return keysOf(idx).indexOf(k)===-1; });
+    if(activeSet.length!==before) setBtnUI();
+    renderScenario();
+  }
+
+  shocks.forEach(function(s,idx){
+    var b=document.createElement("button");
+    b.className="shock "+s.dir;
+    b.setAttribute("aria-pressed","false");
+    b.innerHTML = "<span class='tog'>OFF</span>" + s.label + "<span class='em'>"+s.em+"</span>";
+    b.addEventListener("click", function(){ toggle(idx); });
+    shockBtns.push(b);
+    grid.appendChild(b);
+  });
+  document.getElementById("reset").addEventListener("click", deactivate);
+
+  scenario.innerHTML = BASELINE_TXT;
+  render();
+
+  // ---- fragility map ----
+  // x: technical readiness 0-100, y: durability 0-100
+  function X(x){ return 60 + (x/100)*500; }
+  function Y(y){ return 400 - (y/100)*360; }
+  var nodes = [
+    {x:62,y:20,label:"Far-UVC light",col:"#c0392b",
+      cat:"Ready, fragile",
+      txt:"Invisible, increasingly safe, asks nothing of the individual — yet one “it’s scanning you” narrative can trigger boycotts, and it has no organized constituency to defend it. The textbook case for harden-or-hedge.",
+      move:{to:[66,53], lab:"standards + awareness",
+        act:"Fund independent safety standards and a clean-air awareness campaign, so there’s an evidence base and a constituency in place before the ‘it’s scanning you’ narrative ever arrives."}},
+    {x:48,y:16,label:"mRNA-style broad shot",col:"#c0392b",
+      cat:"Ready-ish, fragile",
+      txt:"Highest trust bar in a low-trust era. Vaccine hesitancy plus mandate politics make uptake the binding constraint, no matter how good the immunology is.",
+      move:{to:[52,42], lab:"trusted-messenger framing",
+        act:"Invest in trusted-messenger and disease-state awareness work that frames prevention around concrete personal and economic benefits — building durability ahead of launch instead of fighting for it after."}},
+    {x:44,y:50,label:"Needle-free nasal BSP",col:"#b45309",
+      cat:"Emerging, sturdier",
+      txt:"Lower trust bar — no needle, reads as a remedy rather than a vaccine. Still hostage to ‘big pharma’ framing, but a much smaller attack surface. Convenience is durability.",
+      move:{to:[54,64], lab:"normalize as remedy",
+        act:"Position it as an everyday consumer remedy rather than a vaccine, and build retail / consumer-health distribution so use feels routine and apolitical."}},
+    {x:82,y:70,label:"In-duct air filtration",col:"#15803d",
+      cat:"Ready, durable",
+      txt:"Boring, invisible, framed as comfort / energy / indoor-air-quality. Almost no enemies, and it rides existing building codes. This is where to bank early, durable wins.",
+      hold:"Already in the favorable zone. Convert the lead into clean-air standards (ASHRAE, LEED) that others must meet — turning a durable win into market pull for everything else."},
+    {x:30,y:30,label:"Antimicrobial vapors",col:"#b45309",
+      cat:"Immature, fragile",
+      txt:"Least proven of the air technologies, and ‘chemicals added to the air you breathe’ is an easy scare to start. Needs both evidence and trust-building before scale.",
+      move:{to:[57,40], lab:"trials → readiness",
+        act:"Fund real-world efficacy and safety trials to earn technical readiness before any scale-up or marketing claims — here, readiness has to come first."}},
+    {x:86,y:44,label:"Paid sick leave",col:"#b45309",
+      cat:"Exists, contested",
+      txt:"Technically trivial, high-leverage source control — but politically contested, so durability swings with who holds power. Worth fighting for as infrastructure.",
+      move:{to:[88,64], lab:"ROI evidence + coalition",
+        act:"Build the employer ROI evidence base (the real cost of presenteeism) and a cross-sector coalition, so durability stops swinging with each political cycle."}},
+    {x:88,y:34,label:"Stay-home-when-sick norm",col:"#b45309",
+      cat:"Trivial tech, weak norm",
+      txt:"Technically free — but in much of the West there is no real stay-home-when-sick norm; showing up sick is still quietly rewarded at work and school. Durability here has to be built, not assumed.",
+      move:{to:[88,60], lab:"build the norm",
+        act:"Treat the norm as something to construct: workplace and school policies that expect staying home, paid leave that makes it possible, and sustained public messaging — the same market-shaping that primes any new behavior before it sticks."}},
+    {x:90,y:26,label:"Masking when sick (US)",col:"#c0392b",
+      cat:"Trivial tech, coded",
+      txt:"Trivially easy technically, but in the US it’s now politically coded — the exact failure mode this whole map warns about. The same act is durable in Tokyo and radioactive elsewhere.",
+      move:{to:[90,50], lab:"de-politicize",
+        act:"De-politicize by narrowing the ask to mask-when-symptomatic (source masking), deliberately separating it from the universal-masking culture war."}}
+  ];
+  // ---- market-shaping arrow: drawn only when a tool is clicked ----
+  var SVGNS="http://www.w3.org/2000/svg";
+  var arrows=document.getElementById("arrows");
+  function clearArrows(){ while(arrows.firstChild) arrows.removeChild(arrows.firstChild); }
+  function drawArrow(from,to,lab){
+    clearArrows();
+    var x1=X(from[0]),y1=Y(from[1]),x2=X(to[0]),y2=Y(to[1]);
+    var ln=document.createElementNS(SVGNS,"line");
+    ln.setAttribute("x1",x1);ln.setAttribute("y1",y1);
+    ln.setAttribute("x2",x2);ln.setAttribute("y2",y2);
+    ln.setAttribute("stroke","#1d4ed8");ln.setAttribute("stroke-width","2");
+    ln.setAttribute("stroke-dasharray","5 4");ln.setAttribute("stroke-opacity","0.85");
+    arrows.appendChild(ln);
+    var ang=Math.atan2(y2-y1,x2-x1), s=8;
+    var p=document.createElementNS(SVGNS,"polygon");
+    var pts=[[x2,y2],[x2-s*Math.cos(ang-0.5),y2-s*Math.sin(ang-0.5)],
+            [x2-s*Math.cos(ang+0.5),y2-s*Math.sin(ang+0.5)]];
+    p.setAttribute("points",pts.map(function(a){return a.join(",");}).join(" "));
+    p.setAttribute("fill","#1d4ed8");
+    arrows.appendChild(p);
+    var lab2=document.createElementNS(SVGNS,"text");
+    lab2.setAttribute("x",(x1+x2)/2+7);lab2.setAttribute("y",(y1+y2)/2);
+    lab2.setAttribute("font-size","10.5");lab2.setAttribute("font-style","italic");
+    lab2.setAttribute("fill","#1d4ed8");lab2.setAttribute("font-weight","700");
+    lab2.textContent=lab;
+    arrows.appendChild(lab2);
+  }
+
+  var dots=document.getElementById("dots");
+  var annot=document.getElementById("annot");
+  nodes.forEach(function(n,i){
+    var cx=X(n.x), cy=Y(n.y);
+    var g=document.createElementNS("http://www.w3.org/2000/svg","g");
+    var c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("cx",cx); c.setAttribute("cy",cy); c.setAttribute("r",11);
+    c.setAttribute("fill",n.col); c.setAttribute("fill-opacity","0.85");
+    c.setAttribute("stroke","#fff"); c.setAttribute("stroke-width","2");
+    c.setAttribute("class","dot");
+    var t=document.createElementNS("http://www.w3.org/2000/svg","text");
+    var anchor = n.x>78 ? "end" : "start";
+    var dx = n.x>78 ? -16 : 16;
+    t.setAttribute("x",cx+dx); t.setAttribute("y",cy+4);
+    t.setAttribute("font-size","12.5"); t.setAttribute("font-weight","650");
+    t.setAttribute("fill","#1b1c1e"); t.setAttribute("text-anchor",anchor);
+    t.textContent=n.label;
+    function sel(){
+      var html = "<div class='tag' style='color:"+n.col+"'>"+n.cat+"</div>"+
+        "<h3>"+n.label+"</h3>"+
+        "<div class='coords'>readiness "+n.x+" / durability "+n.y+"</div>"+
+        "<p>"+n.txt+"</p>";
+      if(n.move){
+        html += "<div class='ms'><div class='mstag'>↗ Market-shaping play</div><p>"+
+          n.move.act+"</p></div>";
+        drawArrow([n.x,n.y], n.move.to, n.move.lab);
+      } else {
+        html += "<div class='ms ok'><div class='mstag'>✓ Already favorable — protect it</div><p>"+
+          (n.hold||"")+"</p></div>";
+        clearArrows();
+      }
+      annot.innerHTML = html;
+      nodes.forEach(function(_,j){ dots.children[j].firstChild.setAttribute("r", j===i?14:11); });
+    }
+    c.addEventListener("click",sel);
+    t.addEventListener("click",sel);
+    t.style.cursor="pointer";
+    g.appendChild(c); g.appendChild(t); dots.appendChild(g);
+  });
+})();
+</script>
+</body>
+</html>
