@@ -1,6 +1,6 @@
 # Surviving Contact With the Real World — How This Was Made
 
-This repository contains an interactive artifact, **`Surviving-Contact-With-the-Real-World.html`**, that I built as a response to *Intercept* — the $500M philanthropic initiative to end respiratory infections announced June 24, 2026. This README exists for one reason: **transparency about how I made it.**
+This repository contains an interactive artifact that I built as a response to *Intercept* — the $500M philanthropic initiative to end respiratory infections announced June 24, 2026. This README exists for one reason: **transparency about how I made it.**
 
 I used an AI tool to build it, and I want to be completely open about that — including the full conversation transcript and every revision below. I'd rather show my work than hide the seams.
 
